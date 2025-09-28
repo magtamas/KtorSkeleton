@@ -1,0 +1,57 @@
+{
+    "openapi": "3.1.1",
+    "info": {
+        "title": "WeDayAPI Documentationj",
+        "version": "0.0.1"
+    },
+    "paths": {
+        "/": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/json/kotlinx-serialization": {
+            "get": {
+                "summary": "Get the Hello World page as Json.",
+                "responses": {
+                    "404": {
+                        "description": "The user was not found"
+                    },
+                    "200": {
+                        "description": "The user.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HelloWorld"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "HelloWorld": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}
