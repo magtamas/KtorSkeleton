@@ -1,7 +1,7 @@
 {
     "openapi": "3.1.1",
     "info": {
-        "title": "WeDayAPI Documentationj",
+        "title": "WeDayAPI Documentation",
         "version": "0.0.1"
     },
     "paths": {
@@ -21,19 +21,42 @@
                 }
             }
         },
-        "/json/kotlinx-serialization": {
+        "/users": {
             "get": {
-                "summary": "Get the Hello World page as Json.",
                 "responses": {
-                    "404": {
-                        "description": "The user was not found"
-                    },
                     "200": {
-                        "description": "The user.",
+                        "description": "",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/HelloWorld"
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "requestBody": {
+                    "description": "",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/User"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
                                 }
                             }
                         }
@@ -44,10 +67,16 @@
     },
     "components": {
         "schemas": {
-            "HelloWorld": {
+            "User": {
                 "type": "object",
                 "properties": {
-                    "value": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
                         "type": "string"
                     }
                 }

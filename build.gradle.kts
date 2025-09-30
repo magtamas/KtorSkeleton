@@ -14,7 +14,7 @@ version = apiVersion
 ktor {
     @OptIn(OpenApiPreview::class)
     openApi {
-        title = "WeDayAPI Documentationj"
+        title = "WeDayAPI Documentation"
         version = apiVersion
         target = project.layout.projectDirectory.file("src/main/resources/openapi.json")
     }
@@ -36,8 +36,14 @@ dependencies {
     implementation(libs.ktor.server.openapi)
     implementation(libs.ktor.server.swagger)
     //endregion
+
     //region Testing
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test.junit)
+    //endregion
+
+    //region DI
+    implementation(libs.koin)
+    implementation(libs.koin.logger)
     //endregion
 }

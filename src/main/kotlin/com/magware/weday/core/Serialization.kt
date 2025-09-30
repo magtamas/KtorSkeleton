@@ -1,4 +1,4 @@
-package com.magware.weday
+package com.magware.weday.core
 
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
