@@ -16,19 +16,9 @@ fun main(args: Array<String>) {
 }
 
 fun Application.module() {
+    configureApiKey()
     configureKoin()
     configureSerialization()
     configureRouting()
     configureDocumentation()
-}
-
-fun Application.configureKoin() {
-    install(Koin) {
-        slf4jLogger()
-        modules(
-            controllerModule,
-            repositoryModule,
-            serviceModule
-        )
-    }
 }

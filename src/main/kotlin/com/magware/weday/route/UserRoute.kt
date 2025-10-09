@@ -10,13 +10,26 @@ import org.koin.ktor.ext.inject
 fun Route.registerUserRoutes() {
     val userController by inject<UserController>()
 
-    route("/users") {
-        get {
-            call.respond(userController.getAllUsers())
-        }
+    route("/users/registration") {
         post {
             val user = call.receive<User>()
-            call.respond(userController.createUser(user))
+            call.respond(userController.registration(user))
+        }
+    }
+    route("/users/login") {
+        post {
+            val user = call.receive<User>()
+            call.respond(userController.login(user))
+        }
+    }
+    route("/users/{userId}") {
+        get {
+            val userId = call.parameters["userId"]
+            call.respond(
+                userController.getUser(
+                    userId = userId
+                )
+            )
         }
     }
 }

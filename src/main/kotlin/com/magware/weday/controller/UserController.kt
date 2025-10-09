@@ -6,11 +6,15 @@ import com.magware.weday.service.UserService
 class UserController(
     private val userService: UserService
 ) {
-    fun getAllUsers(): List<User> {
-        return userService.getAllUsers()
+    fun registration(user: User): User {
+        return User("","","")//userService.registration(user)
     }
 
-    fun createUser(user: User): User {
-        return userService.createUser(user)
+    fun login(user: User): User {
+        return User("","","")//userService.login(user)
+    }
+
+    suspend fun getUser(userId: String?): User {
+        return User("","","")
     }
 }

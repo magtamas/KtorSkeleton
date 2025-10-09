@@ -27,6 +27,7 @@ application {
 dependencies {
     //region Core
     implementation(libs.ktor.server.core)
+    implementation(libs.ktor.server.auth)
     implementation(libs.ktor.server.host.common)
     implementation(libs.ktor.server.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
