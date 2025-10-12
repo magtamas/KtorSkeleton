@@ -11,11 +11,13 @@ fun main(args: Array<String>) {
 }
 
 fun Application.module() {
-    configureLogging()
-    configureSecurityHeaders()
-    configureAuthentication()
     configureKoin()
+    configureSecurityHeaders()
+    configureLogging()
+    configureErrorHandling()
+    configureAuthentication()
     configureSerialization()
     configureRouting()
     configureDocumentation()
+    configureDatabase()
 }

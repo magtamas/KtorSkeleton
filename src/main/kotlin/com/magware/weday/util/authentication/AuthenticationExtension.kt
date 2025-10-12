@@ -1,6 +1,5 @@
-package com.magware.weday.util
+package com.magware.weday.util.authentication
 
-import com.magware.weday.util.authentication.ApiKeyAuthenticationProvider
 import io.ktor.server.auth.*
 
 fun AuthenticationConfig.apiKey(

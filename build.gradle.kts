@@ -43,6 +43,12 @@ dependencies {
     implementation(libs.ktor.server.swagger)
     //endregion
 
+    //region Database
+    implementation(platform(libs.mongodb.core))
+    implementation(libs.mongodb.driver.kotlin.coroutine)
+    implementation(libs.mongodb.bson.kotlinx)
+    //endregion
+
     //region Testing
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test.junit)

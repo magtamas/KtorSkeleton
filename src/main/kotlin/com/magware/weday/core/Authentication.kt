@@ -5,7 +5,7 @@ import com.magware.weday.model.principal.ClientPrincipal
 import com.magware.weday.model.principal.UserPrincipal
 import com.magware.weday.repository.UserRepository
 import com.magware.weday.repository.authentication.AuthenticationRepository
-import com.magware.weday.util.apiKey
+import com.magware.weday.util.authentication.apiKey
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
