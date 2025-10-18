@@ -16,6 +16,6 @@ val databaseModule = module {
     }
 
     single<UserDao> {
-        UserDaoImpl(get())
+        UserDaoImpl()
     }
 }

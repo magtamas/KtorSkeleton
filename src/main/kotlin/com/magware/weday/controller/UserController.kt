@@ -39,12 +39,4 @@ class UserController(
             password = request.password
         ).toHttpResponse(mapper = userMapper::toDto)
     }
-
-    fun login(user: User): User {
-        return User("", "", "")//userService.login(user)
-    }
-
-    suspend fun getUser(userId: String?): User {
-        return User("", "", "")
-    }
 }

@@ -1,35 +1,32 @@
 package com.magware.weday.database
 
-import com.magware.weday.model.document.BaseDocument
-import com.magware.weday.model.document.UserDocument
-import com.mongodb.client.model.IndexOptions
-import com.mongodb.kotlin.client.coroutine.MongoClient
-import com.mongodb.kotlin.client.coroutine.MongoCollection
-import org.bson.Document
+import com.magware.weday.model.table.UserTable
+import org.jetbrains.exposed.sql.Database
+import org.jetbrains.exposed.sql.SchemaUtils
+import org.jetbrains.exposed.sql.transactions.transaction
 
 class DatabaseClient(
-    databaseUrl: String
+    private val databaseUrl: String
 ) {
-    companion object {
-        const val DATABASE_NAME = "WeDayDB"
+    lateinit var database: Database
+
+    fun init() {
+        database = Database.connect(
+            url = databaseUrl,
+            driver = "org.postgresql.Driver",
+            user = "magtamas"
+        )
+        createTables()
     }
 
-    val client = MongoClient.create(databaseUrl)
-    val database = client.getDatabase(DATABASE_NAME)
-
-    suspend fun init() {
-        ensureUniqueEmailIndex()
-    }
-
-    inline fun <reified T : BaseDocument> getCollection(
-        name: String
-    ): MongoCollection<T> = database.getCollection<T>(name)
-
-    private suspend fun ensureUniqueEmailIndex() {
-        getCollection<UserDocument>(UserDocument.USER_COLLECTION)
-            .createIndex(
-                keys = Document(UserDocument::email.name, 1),
-                options = IndexOptions().unique(true)
+    private fun createTables() {
+        transaction {
+            SchemaUtils.create(
+                tables = arrayOf(
+                    UserTable
+                ),
+                inBatch = true
             )
+        }
     }
 }

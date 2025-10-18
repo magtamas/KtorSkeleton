@@ -14,6 +14,8 @@ fun <T, V> DomainResult<T>.toHttpResponse(mapper: (T) -> V): V {
                     message = "Email is already taken",
                     errorCode = ErrorCode.USER_ALREADY_EXIST_WITH_EMAIL
                 )
+
+                DomainError.Unknown -> throw ApiException.internal()
             }
         }
     }

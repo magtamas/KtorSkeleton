@@ -1,11 +1,9 @@
 package com.magware.weday.service
 
 import com.magware.weday.model.User
-import com.magware.weday.model.domain.DomainError
 import com.magware.weday.model.domain.DomainResult
 import com.magware.weday.repository.UserRepository
-import com.magware.weday.util.extension.getFieldFromError
-import com.mongodb.MongoWriteException
+import com.magware.weday.util.database.runDbCatching
 
 class UserService(
     private val userRepository: UserRepository
@@ -15,21 +13,11 @@ class UserService(
         username: String,
         email: String,
         password: String
-    ): DomainResult<User> {
-        return try {
-            DomainResult.Data(
-                value = userRepository.insertUser(
-                    username = username,
-                    email = email,
-                    password = password //TODO Generate hash
-                )
-            )
-        } catch (exception: MongoWriteException) {
-            DomainResult.Error(
-                value = DomainError.Duplicate.fromValue(
-                    value = exception.error.getFieldFromError()
-                )
-            )
-        }
+    ): DomainResult<User> = runDbCatching {
+        userRepository.insertUser(
+            username = username,
+            email = email,
+            password = password //TODO Generate hash
+        )
     }
 }

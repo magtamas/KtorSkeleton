@@ -1,6 +1,12 @@
 package com.magware.weday.dao.user
 
-import com.magware.weday.dao.Dao
-import com.magware.weday.model.document.UserDocument
+import com.magware.weday.model.entity.UserEntity
 
-interface UserDao: Dao<UserDocument>
+
+interface UserDao {
+    suspend fun insert(
+        username: String,
+        email: String,
+        password: String
+    ): UserEntity
+}

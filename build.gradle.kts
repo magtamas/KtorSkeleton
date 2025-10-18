@@ -44,9 +44,10 @@ dependencies {
     //endregion
 
     //region Database
-    implementation(platform(libs.mongodb.core))
-    implementation(libs.mongodb.driver.kotlin.coroutine)
-    implementation(libs.mongodb.bson.kotlinx)
+    implementation(libs.exposed.core)
+    implementation(libs.exposed.dao)
+    implementation(libs.exposed.jdbc)
+    implementation(libs.postgresql)
     //endregion
 
     //region Testing

@@ -2,10 +2,13 @@ package com.magware.weday.mapper.user
 
 import com.magware.weday.mapper.Mapper
 import com.magware.weday.model.User
-import com.magware.weday.model.document.UserDocument
+import com.magware.weday.model.entity.UserEntity
 import com.magware.weday.model.dto.UserDto
+import com.magware.weday.model.table.UserTable
+import org.jetbrains.exposed.dao.id.EntityID
+import java.util.UUID
 
-class UserMapper : Mapper<UserDto, User, UserDocument> {
+class UserMapper : Mapper<UserDto, User, UserEntity> {
 
     override fun toDto(domain: User): UserDto =
         UserDto(
@@ -14,12 +17,15 @@ class UserMapper : Mapper<UserDto, User, UserDocument> {
             email = domain.email
         )
 
-    override fun toDomain(dto: UserDto): User {
+    override fun dtoToDomain(dto: UserDto): User {
         TODO("Not yet implemented")
     }
 
-    override fun toDocument(domain: User): UserDocument {
-        TODO("Not yet implemented")
-    }
-
+    override fun entityToDomain(entity: UserEntity): User =
+        User(
+            id = entity.id.value.toString(),
+            username = entity.username,
+            email = entity.email,
+            password = entity.password
+        )
 }

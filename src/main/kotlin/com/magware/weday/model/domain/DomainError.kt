@@ -1,11 +1,12 @@
 package com.magware.weday.model.domain
 
-import com.magware.weday.model.document.UserDocument
+import com.magware.weday.model.entity.UserEntity
+import com.magware.weday.model.table.UserTable
 
 sealed interface DomainError {
 
     enum class Duplicate(val value: String) : DomainError {
-        EMAIL(value = UserDocument::email.name)
+        EMAIL(value = "${UserTable.tableName}_${UserEntity::email.name}_unique")
         ;
 
         companion object {
@@ -17,4 +18,6 @@ sealed interface DomainError {
                 )
         }
     }
+
+    object Unknown : DomainError
 }

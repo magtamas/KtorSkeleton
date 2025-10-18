@@ -10,7 +10,7 @@ val appModule = module {
     single(
         named(ProvideName.DATABASE_URL)
     ) {
-        "mongodb://localhost:27017" //TODO Get from env
+        "jdbc:postgresql://localhost:5432/wedaydb" //TODO Get from env
     }
 
     single {

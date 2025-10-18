@@ -1,21 +1,20 @@
 package com.magware.weday.dao.user
 
 import com.magware.weday.database.DatabaseClient
-import com.magware.weday.model.document.UserDocument
+import com.magware.weday.model.entity.UserEntity
+import com.magware.weday.util.database.suspendTransaction
 
-class UserDaoImpl(
-    database: DatabaseClient
-): UserDao {
+class UserDaoImpl: UserDao {
 
-    private val collection by lazy {
-        database.getCollection<UserDocument>(UserDocument.USER_COLLECTION)
-    }
-
-    override suspend fun insert(document: UserDocument) {
-        collection.insertOne(document)
-    }
-
-    override suspend fun getById(id: String): UserDocument {
-        TODO("Not yet implemented")
+    override suspend fun insert(
+        username: String,
+        email: String,
+        password: String
+    ): UserEntity = suspendTransaction {
+        UserEntity.new {
+            this.username = username
+            this.email = email
+            this.password = password
+        }
     }
 }

@@ -22,8 +22,8 @@ fun Route.registerUserRoutes() {
     }
     route("/users/login") {
         post {
-            val user = call.receive<User>()
-            call.respond(userController.login(user))
+            //val user = call.receive<User>()
+            //call.respond(userController.login(user))
         }
     }
 
@@ -32,12 +32,12 @@ fun Route.registerUserRoutes() {
         strategy = AuthenticationStrategy.Required
     ) {
         get("/users/{userId}") {
-            val userId = call.parameters["userId"]
+            /*val userId = call.parameters["userId"]
             call.respond(
                 userController.getUser(
                     userId = userId
                 )
-            )
+            )*/
         }
     }
 }
