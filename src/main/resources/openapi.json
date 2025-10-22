@@ -5,77 +5,51 @@
         "version": "0.0.1"
     },
     "paths": {
-        "/users/registration": {
-            "post": {
-                "requestBody": {
-                    "description": "",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/<error>"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/<error>"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/users/login": {
-            "post": {
-                "requestBody": {
-                    "description": "",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/<error>"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/<error>"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/users/{userId}": {
+        "/": {
             "get": {
-                "parameters": [
+                "security": [
                     {
-                        "name": "userId",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
+                        "API_KEY": []
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "",
                         "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/users/registration": {
+            "post": {
+                "security": [
+                    {
+                        "API_KEY": []
+                    }
+                ],
+                "requestBody": {
+                    "description": "",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRegistrationRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/<error>"
+                                    "$ref": "#/components/schemas/UserRegistrationResponse"
                                 }
                             }
                         }
@@ -86,9 +60,47 @@
     },
     "components": {
         "schemas": {
-            "<error>": {
+            "UserRegistrationRequest": {
                 "type": "object",
-                "properties": {}
+                "properties": {
+                    "username": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "UserRegistrationResponse": {
+                "type": "object",
+                "properties": {
+                    "user": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "username": {
+                                "type": "string"
+                            },
+                            "email": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "sessionToken": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "BEARER": {
+                "type": "http",
+                "scheme": "bearer"
             }
         }
     }

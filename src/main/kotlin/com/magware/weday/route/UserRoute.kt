@@ -19,14 +19,15 @@ fun Route.registerUserRoutes() {
             call.respond(userController.registration(request))
         }
     }
-    route("/users/login") {
+
+    /*route("/users/login") {
         post {
             //val user = call.receive<User>()
             //call.respond(userController.login(user))
         }
-    }
+    }*/
 
-    authenticate(
+    /*authenticate(
         AuthenticationName.BEARER,
         strategy = AuthenticationStrategy.Required
     ) {
@@ -38,5 +39,5 @@ fun Route.registerUserRoutes() {
                 )
             )*/
         }
-    }
+    }*/
 }

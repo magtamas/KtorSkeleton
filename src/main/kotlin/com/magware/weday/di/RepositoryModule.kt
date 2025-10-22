@@ -20,7 +20,11 @@ val repositoryModule = module {
     }
     single<AuthenticationRepository> {
         AuthenticationRepositoryImpl(
-            apiKey = get(named(ProvideName.API_KEY))
+            apiKey = get(named(ProvideName.API_KEY)),
+            tokenDao = get(),
+            hashGenerator = get(),
+            base64Coder = get(),
+            tokenMapper = get()
         )
     }
 }

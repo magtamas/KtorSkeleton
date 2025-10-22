@@ -17,4 +17,9 @@ class TokenDaoImpl : TokenDao {
         this.createdAt = createdAt
         this.expiresAt = expiresAt
     }
+
+    override fun getTokenByHash(tokenHash: String): TokenEntity? =
+        TokenEntity.find {
+            TokenTable.tokenHash eq tokenHash
+        }.firstOrNull()
 }
