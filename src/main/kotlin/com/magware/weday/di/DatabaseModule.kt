@@ -13,7 +13,8 @@ import org.koin.dsl.module
 val databaseModule = module {
     single {
         DatabaseClient(
-            databaseUrl = get(named(ProvideName.DATABASE_URL))
+            databaseUrl = get(named(ProvideName.DATABASE_URL)),
+            databaseUser = get(named(ProvideName.DATABASE_USER))
         )
     }
 

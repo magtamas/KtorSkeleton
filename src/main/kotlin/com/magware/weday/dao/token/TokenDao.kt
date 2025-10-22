@@ -10,4 +10,8 @@ interface TokenDao {
         createdAt: String,
         expiresAt: String
     ): TokenEntity
+
+    fun getTokenByHash(
+        tokenHash: String
+    ): TokenEntity?
 }

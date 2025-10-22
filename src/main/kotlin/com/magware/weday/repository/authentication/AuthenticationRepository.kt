@@ -1,6 +1,8 @@
 package com.magware.weday.repository.authentication
 
+import com.magware.weday.model.domain.SessionToken
+
 interface AuthenticationRepository {
     suspend fun getApiKey(): String
-    suspend fun isTokenExpired(token: String): Boolean
+    suspend fun getToken(token: String): SessionToken?
 }

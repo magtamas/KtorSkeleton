@@ -34,13 +34,15 @@ fun Application.configureAuthentication() {
         ) {
             authenticate { tokenCredential ->
                 val token = tokenCredential.token
-                userRepository.getUserByToken(
-                    token = token
-                )?.let { user ->
-                    if (!authenticationRepository.isTokenExpired(token)) {
-                        UserPrincipal(
-                            id = user.email
-                        )
+                authenticationRepository.getToken(token)?.let { sessionToken ->
+                    if (!sessionToken.isExpired) {
+                        userRepository.getUserById(
+                            userId = sessionToken.userId
+                        )?.let { user ->
+                            UserPrincipal(
+                                id = user.email
+                            )
+                        }
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package com.magware.weday.di
 
+import com.magware.weday.core.Environments
 import com.magware.weday.util.base64.Base64Coder
 import com.magware.weday.util.base64.Base64CoderImpl
 import com.magware.weday.util.date.DateUtils
@@ -18,7 +19,19 @@ val appModule = module {
     single(
         named(ProvideName.DATABASE_URL)
     ) {
-        "jdbc:postgresql://localhost:5432/wedaydb" //TODO Get from env
+        Environments.dbUrl
+    }
+
+    single(
+        named(ProvideName.DATABASE_USER)
+    ) {
+        Environments.dbUser
+    }
+
+    single(
+        named(ProvideName.API_KEY)
+    ) {
+        Environments.apiKey
     }
 
     single {

@@ -1,8 +1,9 @@
 package com.magware.weday.dao.user
 
 import com.magware.weday.model.entity.UserEntity
+import java.util.UUID
 
-class UserDaoImpl: UserDao {
+class UserDaoImpl : UserDao {
 
     override fun insert(
         username: String,
@@ -13,4 +14,7 @@ class UserDaoImpl: UserDao {
         this.email = email
         this.password = password
     }
+
+    override fun getUser(userId: String): UserEntity? =
+        UserEntity.findById(UUID.fromString(userId))
 }

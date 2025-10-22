@@ -10,7 +10,6 @@ import com.magware.weday.util.database.suspendTransaction
 import com.magware.weday.util.date.DateUtils
 import com.magware.weday.util.hash.HashGenerator
 import com.magware.weday.util.token.TokenGenerator
-import kotlinx.coroutines.delay
 
 class UserRepository(
     private val userDao: UserDao,
@@ -59,14 +58,18 @@ class UserRepository(
         }
     }
 
-    suspend fun getUserByToken(token: String): User? {
-        delay(500)
-        if (token == "valid") {
-            return null
+
+    suspend fun getUserById(
+        userId: String
+    ): User? {
+        return suspendTransaction {
+            userDao.getUser(
+                userId = userId
+            )?.let { entity ->
+                userMapper.entityToDomain(
+                    entity = entity
+                )
+            }
         }
-        if (token == "invalid") {
-            return null
-        }
-        return null
     }
 }

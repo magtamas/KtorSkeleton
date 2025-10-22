@@ -9,4 +9,8 @@ interface UserDao {
         email: String,
         password: String
     ): UserEntity
+
+    fun getUser(
+        userId: String
+    ): UserEntity?
 }
