@@ -1,4 +1,4 @@
-package com.magware.weday.model
+package com.magware.weday.model.domain
 
 data class User(
     val id: String,

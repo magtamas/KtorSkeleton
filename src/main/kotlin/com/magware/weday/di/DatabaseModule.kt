@@ -1,5 +1,7 @@
 package com.magware.weday.di
 
+import com.magware.weday.dao.token.TokenDao
+import com.magware.weday.dao.token.TokenDaoImpl
 import com.magware.weday.dao.user.UserDao
 import com.magware.weday.dao.user.UserDaoImpl
 import com.magware.weday.database.DatabaseClient
@@ -17,5 +19,9 @@ val databaseModule = module {
 
     single<UserDao> {
         UserDaoImpl()
+    }
+
+    single<TokenDao> {
+        TokenDaoImpl()
     }
 }

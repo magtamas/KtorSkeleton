@@ -1,5 +1,6 @@
 package com.magware.weday.database
 
+import com.magware.weday.model.table.TokenTable
 import com.magware.weday.model.table.UserTable
 import org.jetbrains.exposed.sql.Database
 import org.jetbrains.exposed.sql.SchemaUtils
@@ -23,7 +24,8 @@ class DatabaseClient(
         transaction {
             SchemaUtils.create(
                 tables = arrayOf(
-                    UserTable
+                    UserTable,
+                    TokenTable
                 ),
                 inBatch = true
             )

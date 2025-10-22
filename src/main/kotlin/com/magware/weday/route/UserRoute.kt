@@ -2,7 +2,6 @@ package com.magware.weday.route
 
 import com.magware.weday.constants.AuthenticationName
 import com.magware.weday.controller.UserController
-import com.magware.weday.model.User
 import com.magware.weday.model.request.UserRegistrationRequest
 import io.ktor.server.auth.AuthenticationStrategy
 import io.ktor.server.auth.authenticate

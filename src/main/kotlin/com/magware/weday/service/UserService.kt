@@ -1,9 +1,9 @@
 package com.magware.weday.service
 
-import com.magware.weday.model.User
 import com.magware.weday.model.domain.DomainResult
+import com.magware.weday.model.domain.UserWithToken
 import com.magware.weday.repository.UserRepository
-import com.magware.weday.util.database.runDbCatching
+import com.magware.weday.util.database.runDomainResultCatching
 
 class UserService(
     private val userRepository: UserRepository
@@ -13,11 +13,11 @@ class UserService(
         username: String,
         email: String,
         password: String
-    ): DomainResult<User> = runDbCatching {
-        userRepository.insertUser(
+    ): DomainResult<UserWithToken> = runDomainResultCatching {
+        userRepository.createUser(
             username = username,
             email = email,
-            password = password //TODO Generate hash
+            password = password
         )
     }
 }

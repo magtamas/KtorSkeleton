@@ -1,11 +1,9 @@
 package com.magware.weday.controller
 
 import com.magware.weday.mapper.user.UserMapper
-import com.magware.weday.model.User
-import com.magware.weday.model.domain.DomainResult
 import com.magware.weday.model.domain.ErrorCode
-import com.magware.weday.model.dto.UserDto
 import com.magware.weday.model.request.UserRegistrationRequest
+import com.magware.weday.model.response.UserRegistrationResponse
 import com.magware.weday.service.UserService
 import com.magware.weday.util.error.ApiException
 import com.magware.weday.util.extension.toHttpResponse
@@ -18,7 +16,7 @@ class UserController(
     private val passwordValidator: PasswordValidator,
     private val userMapper: UserMapper
 ) {
-    suspend fun registration(request: UserRegistrationRequest): UserDto {
+    suspend fun registration(request: UserRegistrationRequest): UserRegistrationResponse {
         if (!emailValidator.isValid(request.email)) {
             throw ApiException.badRequest(
                 message = "Email address is not valid",
@@ -37,6 +35,6 @@ class UserController(
             username = request.username,
             email = request.email,
             password = request.password
-        ).toHttpResponse(mapper = userMapper::toDto)
+        ).toHttpResponse(mapper = userMapper::toUserRegistrationResponse)
     }
 }
