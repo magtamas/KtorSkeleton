@@ -4,10 +4,7 @@ import com.magware.weday.model.domain.User
 import com.magware.weday.model.domain.UserWithToken
 import com.magware.weday.model.entity.UserEntity
 import com.magware.weday.model.dto.UserDto
-import com.magware.weday.model.response.UserRegistrationResponse
-import com.magware.weday.model.table.UserTable
-import org.jetbrains.exposed.dao.id.EntityID
-import java.util.UUID
+import com.magware.weday.model.response.UserAuthResponse
 
 class UserMapper {
 
@@ -30,8 +27,8 @@ class UserMapper {
             password = entity.password
         )
 
-    fun toUserRegistrationResponse(userWithToken: UserWithToken): UserRegistrationResponse =
-        UserRegistrationResponse(
+    fun toUserAuthResponse(userWithToken: UserWithToken): UserAuthResponse =
+        UserAuthResponse(
             user = toDto(userWithToken.user),
             sessionToken = userWithToken.sessionToken
         )

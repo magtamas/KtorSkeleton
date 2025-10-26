@@ -40,4 +40,20 @@ class AuthenticationRepositoryImpl(
             }
         }
     }
+
+    override suspend fun saveToken(
+        userId: String,
+        base64SessionTokenHash: String,
+        tokenCreatedAt: String,
+        tokenExpiresAt: String
+    ) {
+        suspendTransaction {
+            tokenDao.insert(
+                userId = userId,
+                tokenHash = base64SessionTokenHash,
+                createdAt = tokenCreatedAt,
+                expiresAt = tokenExpiresAt
+            )
+        }
+    }
 }

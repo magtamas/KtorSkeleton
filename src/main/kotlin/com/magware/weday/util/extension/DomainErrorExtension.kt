@@ -15,6 +15,16 @@ fun <T, V> DomainResult<T>.toHttpResponse(mapper: (T) -> V): V {
                     errorCode = ErrorCode.USER_ALREADY_EXIST_WITH_EMAIL
                 )
 
+                DomainError.Duplicate.USERNAME -> throw ApiException.conflict(
+                    message = "Username is already taken",
+                    errorCode = ErrorCode.USER_ALREADY_EXIST_WITH_USERNAME
+                )
+
+                DomainError.LoginFailed -> throw ApiException.notFound(
+                    message = "Username or password not matches",
+                    errorCode = ErrorCode.LOGIN_FAILED
+                )
+
                 DomainError.Unknown -> throw ApiException.internal()
             }
         }

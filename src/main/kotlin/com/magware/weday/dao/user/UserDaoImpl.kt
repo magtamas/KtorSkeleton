@@ -1,6 +1,7 @@
 package com.magware.weday.dao.user
 
 import com.magware.weday.model.entity.UserEntity
+import com.magware.weday.model.table.UserTable
 import java.util.UUID
 
 class UserDaoImpl : UserDao {
@@ -17,4 +18,10 @@ class UserDaoImpl : UserDao {
 
     override fun getUser(userId: String): UserEntity? =
         UserEntity.findById(UUID.fromString(userId))
+
+    override fun findUserByUsername(username: String): UserEntity? =
+        UserEntity
+            .find { UserTable.username eq username }
+            .limit(1)
+            .firstOrNull()
 }

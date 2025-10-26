@@ -5,40 +5,14 @@
         "version": "0.0.1"
     },
     "paths": {
-        "/": {
-            "get": {
-                "security": [
-                    {
-                        "API_KEY": []
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "text/plain": {
-                                "schema": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
         "/users/registration": {
             "post": {
-                "security": [
-                    {
-                        "API_KEY": []
-                    }
-                ],
                 "requestBody": {
                     "description": "",
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/UserRegistrationRequest"
+                                "$ref": "#/components/schemas/<error>"
                             }
                         }
                     }
@@ -49,7 +23,33 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/UserRegistrationResponse"
+                                    "$ref": "#/components/schemas/UserAuthResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/users/login": {
+            "post": {
+                "requestBody": {
+                    "description": "",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserLoginRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserAuthResponse"
                                 }
                             }
                         }
@@ -60,47 +60,32 @@
     },
     "components": {
         "schemas": {
-            "UserRegistrationRequest": {
+            "<error>": {
+                "type": "object",
+                "properties": {}
+            },
+            "UserAuthResponse": {
+                "type": "object",
+                "properties": {
+                    "user": {
+                        "type": "object",
+                        "properties": {}
+                    },
+                    "sessionToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "UserLoginRequest": {
                 "type": "object",
                 "properties": {
                     "username": {
-                        "type": "string"
-                    },
-                    "email": {
                         "type": "string"
                     },
                     "password": {
                         "type": "string"
                     }
                 }
-            },
-            "UserRegistrationResponse": {
-                "type": "object",
-                "properties": {
-                    "user": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string"
-                            },
-                            "username": {
-                                "type": "string"
-                            },
-                            "email": {
-                                "type": "string"
-                            }
-                        }
-                    },
-                    "sessionToken": {
-                        "type": "string"
-                    }
-                }
-            }
-        },
-        "securitySchemes": {
-            "BEARER": {
-                "type": "http",
-                "scheme": "bearer"
             }
         }
     }

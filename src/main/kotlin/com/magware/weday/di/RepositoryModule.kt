@@ -11,11 +11,7 @@ val repositoryModule = module {
         UserRepository(
             userDao = get(),
             tokenDao = get(),
-            userMapper = get(),
-            tokenGenerator = get(),
-            hashGenerator = get(),
-            dateUtils = get(),
-            base64Coder = get()
+            userMapper = get()
         )
     }
     single<AuthenticationRepository> {

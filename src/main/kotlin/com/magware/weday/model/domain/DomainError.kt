@@ -6,7 +6,8 @@ import com.magware.weday.model.table.UserTable
 sealed interface DomainError {
 
     enum class Duplicate(val value: String) : DomainError {
-        EMAIL(value = "${UserTable.tableName}_${UserEntity::email.name}_unique")
+        EMAIL(value = "${UserTable.tableName}_${UserEntity::email.name}_unique"),
+        USERNAME(value = "${UserTable.tableName}_${UserEntity::username.name}_unique")
         ;
 
         companion object {
@@ -18,6 +19,8 @@ sealed interface DomainError {
                 )
         }
     }
+
+    object LoginFailed : DomainError
 
     object Unknown : DomainError
 }

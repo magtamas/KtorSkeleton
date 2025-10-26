@@ -4,60 +4,39 @@ import com.magware.weday.dao.token.TokenDao
 import com.magware.weday.dao.user.UserDao
 import com.magware.weday.mapper.user.UserMapper
 import com.magware.weday.model.domain.User
-import com.magware.weday.model.domain.UserWithToken
-import com.magware.weday.util.base64.Base64Coder
 import com.magware.weday.util.database.suspendTransaction
-import com.magware.weday.util.date.DateUtils
-import com.magware.weday.util.hash.HashGenerator
-import com.magware.weday.util.token.TokenGenerator
 
 class UserRepository(
     private val userDao: UserDao,
     private val tokenDao: TokenDao,
-    private val userMapper: UserMapper,
-    private val tokenGenerator: TokenGenerator,
-    private val hashGenerator: HashGenerator,
-    private val dateUtils: DateUtils,
-    private val base64Coder: Base64Coder
+    private val userMapper: UserMapper
 ) {
 
     suspend fun createUser(
         username: String,
         email: String,
-        password: String
-    ): UserWithToken {
+        base64PasswordHash: String,
+        base64SessionTokenHash: String,
+        tokenCreatedAt: String,
+        tokenExpiresAt: String
+    ): User {
         return suspendTransaction {
             val user = userMapper.entityToDomain(
                 entity = userDao.insert(
                     username = username,
                     email = email,
-                    password = password
+                    password = base64PasswordHash
                 )
             )
-            val sessionToken = tokenGenerator.generateToken()
-            val base64SessionToken = base64Coder.encodeToString(sessionToken)
-            val createdAt = dateUtils.getCurrentTime()
             tokenDao.insert(
                 userId = user.id,
-                tokenHash = base64Coder.encodeToString(
-                    data = hashGenerator.generateHash(
-                        data = sessionToken
-                    )
-                ),
-                createdAt = createdAt,
-                expiresAt = dateUtils.addHourToTime(
-                    time = createdAt,
-                    hour = 24
-                )
+                tokenHash = base64SessionTokenHash,
+                createdAt = tokenCreatedAt,
+                expiresAt = tokenExpiresAt
             )
-
-            UserWithToken(
-                user = user,
-                sessionToken = base64SessionToken
-            )
+            user
         }
     }
-
 
     suspend fun getUserById(
         userId: String
@@ -65,6 +44,20 @@ class UserRepository(
         return suspendTransaction {
             userDao.getUser(
                 userId = userId
+            )?.let { entity ->
+                userMapper.entityToDomain(
+                    entity = entity
+                )
+            }
+        }
+    }
+
+    suspend fun findUserByUsername(
+        username: String
+    ): User? {
+        return suspendTransaction {
+            userDao.findUserByUsername(
+                username = username
             )?.let { entity ->
                 userMapper.entityToDomain(
                     entity = entity

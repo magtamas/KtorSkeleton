@@ -13,4 +13,8 @@ interface UserDao {
     fun getUser(
         userId: String
     ): UserEntity?
+
+    fun findUserByUsername(
+        username: String
+    ): UserEntity?
 }

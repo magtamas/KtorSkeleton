@@ -5,10 +5,10 @@ import com.magware.weday.model.domain.DomainResult
 import com.magware.weday.util.extension.getUniqueConstrainsViolationField
 import org.jetbrains.exposed.exceptions.ExposedSQLException
 
-suspend inline fun <T> runDomainResultCatching(
-    block: suspend () -> T
+suspend inline fun <reified T> runDomainResultCatching(
+    block: suspend () -> DomainResult<T>
 ): DomainResult<T> = try {
-    DomainResult.Data(block())
+    block()
 } catch (e: ExposedSQLException) {
     DomainResult.Error(
         value = e.getUniqueConstrainsViolationField()?.let {

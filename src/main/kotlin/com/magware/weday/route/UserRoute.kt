@@ -1,10 +1,8 @@
 package com.magware.weday.route
 
-import com.magware.weday.constants.AuthenticationName
 import com.magware.weday.controller.UserController
+import com.magware.weday.model.request.UserLoginRequest
 import com.magware.weday.model.request.UserRegistrationRequest
-import io.ktor.server.auth.AuthenticationStrategy
-import io.ktor.server.auth.authenticate
 import io.ktor.server.request.receive
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -20,12 +18,12 @@ fun Route.registerUserRoutes() {
         }
     }
 
-    /*route("/users/login") {
+    route("/users/login") {
         post {
-            //val user = call.receive<User>()
-            //call.respond(userController.login(user))
+            val request = call.receive<UserLoginRequest>()
+            call.respond(userController.login(request))
         }
-    }*/
+    }
 
     /*authenticate(
         AuthenticationName.BEARER,

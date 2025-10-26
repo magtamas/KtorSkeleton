@@ -60,3 +60,7 @@ dependencies {
     implementation(libs.koin.logger)
     //endregion
 }
+
+kotlin {
+    sourceSets["main"].kotlin.srcDirs("src/main/kotlin")
+}

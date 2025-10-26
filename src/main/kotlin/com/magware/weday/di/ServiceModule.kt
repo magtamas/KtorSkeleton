@@ -6,7 +6,12 @@ import org.koin.dsl.module
 val serviceModule = module {
     single {
         UserService(
-            userRepository = get()
+            userRepository = get(),
+            authenticationRepository = get(),
+            tokenGenerator = get(),
+            hashGenerator = get(),
+            dateUtils = get(),
+            base64Coder = get()
         )
     }
 }
