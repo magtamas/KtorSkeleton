@@ -4,7 +4,8 @@ import com.magware.weday.dao.token.TokenDao
 import com.magware.weday.dao.user.UserDao
 import com.magware.weday.mapper.user.UserMapper
 import com.magware.weday.model.domain.User
-import com.magware.weday.util.database.suspendTransaction
+import org.jetbrains.exposed.v1.jdbc.transactions.suspendTransaction
+import java.time.Instant
 
 class UserRepository(
     private val userDao: UserDao,
@@ -17,8 +18,7 @@ class UserRepository(
         email: String,
         base64PasswordHash: String,
         base64SessionTokenHash: String,
-        tokenCreatedAt: String,
-        tokenExpiresAt: String
+        expiresDurationInHours: Long
     ): User {
         return suspendTransaction {
             val user = userMapper.entityToDomain(
@@ -31,8 +31,7 @@ class UserRepository(
             tokenDao.insert(
                 userId = user.id,
                 tokenHash = base64SessionTokenHash,
-                createdAt = tokenCreatedAt,
-                expiresAt = tokenExpiresAt
+                expiresDurationInHours = expiresDurationInHours
             )
             user
         }

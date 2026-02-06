@@ -8,7 +8,6 @@ interface AuthenticationRepository {
     suspend fun saveToken(
         userId: String,
         base64SessionTokenHash: String,
-        tokenCreatedAt: String,
-        tokenExpiresAt: String
+        expiresDurationInHours: Long
     )
 }

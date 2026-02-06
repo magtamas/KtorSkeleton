@@ -4,9 +4,8 @@ import com.magware.weday.dao.token.TokenDao
 import com.magware.weday.mapper.token.TokenMapper
 import com.magware.weday.model.domain.SessionToken
 import com.magware.weday.util.base64.Base64Coder
-import com.magware.weday.util.database.suspendTransaction
-import com.magware.weday.util.date.DateUtils
 import com.magware.weday.util.hash.HashGenerator
+import org.jetbrains.exposed.v1.jdbc.transactions.suspendTransaction
 
 class AuthenticationRepositoryImpl(
     private val apiKey: String,
@@ -44,15 +43,13 @@ class AuthenticationRepositoryImpl(
     override suspend fun saveToken(
         userId: String,
         base64SessionTokenHash: String,
-        tokenCreatedAt: String,
-        tokenExpiresAt: String
+        expiresDurationInHours: Long
     ) {
         suspendTransaction {
             tokenDao.insert(
                 userId = userId,
                 tokenHash = base64SessionTokenHash,
-                createdAt = tokenCreatedAt,
-                expiresAt = tokenExpiresAt
+                expiresDurationInHours = expiresDurationInHours
             )
         }
     }

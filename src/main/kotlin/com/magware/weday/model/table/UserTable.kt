@@ -1,6 +1,6 @@
 package com.magware.weday.model.table
 
-import org.jetbrains.exposed.dao.id.UUIDTable
+import org.jetbrains.exposed.v1.core.dao.id.java.UUIDTable
 
 object UserTable: UUIDTable("user") {
     val username = varchar("username", 50).uniqueIndex()

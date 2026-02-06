@@ -1,5 +1,6 @@
 package com.magware.weday.service
 
+import com.magware.weday.constants.AuthConstants
 import com.magware.weday.model.domain.DomainError
 import com.magware.weday.model.domain.DomainResult
 import com.magware.weday.model.domain.UserWithToken
@@ -7,7 +8,6 @@ import com.magware.weday.repository.UserRepository
 import com.magware.weday.repository.authentication.AuthenticationRepository
 import com.magware.weday.util.base64.Base64Coder
 import com.magware.weday.util.database.runDomainResultCatching
-import com.magware.weday.util.date.DateUtils
 import com.magware.weday.util.hash.HashGenerator
 import com.magware.weday.util.token.TokenGenerator
 
@@ -16,7 +16,6 @@ class UserService(
     private val authenticationRepository: AuthenticationRepository,
     private val tokenGenerator: TokenGenerator,
     private val hashGenerator: HashGenerator,
-    private val dateUtils: DateUtils,
     private val base64Coder: Base64Coder
 ) {
 
@@ -27,7 +26,6 @@ class UserService(
     ): DomainResult<UserWithToken> = runDomainResultCatching {
         val sessionToken = tokenGenerator.generateToken()
         val base64SessionToken = base64Coder.encodeToString(sessionToken)
-        val createdAt = dateUtils.getCurrentTime()
         val user = userRepository.createUser(
             username = username,
             email = email,
@@ -41,11 +39,7 @@ class UserService(
                     data = base64SessionToken.toByteArray()
                 )
             ),
-            tokenCreatedAt = createdAt,
-            tokenExpiresAt = dateUtils.addHourToTime(
-                time = createdAt,
-                hour = 24
-            )
+            expiresDurationInHours = AuthConstants.TOKEN_EXPIRE_IN_HOUR
         )
         DomainResult.Data(
             value = UserWithToken(
@@ -64,7 +58,6 @@ class UserService(
         )?.let { user ->
             val sessionToken = tokenGenerator.generateToken()
             val base64SessionToken = base64Coder.encodeToString(sessionToken)
-            val createdAt = dateUtils.getCurrentTime()
             authenticationRepository.saveToken(
                 userId = user.id,
                 base64SessionTokenHash = base64Coder.encodeToString(
@@ -72,11 +65,7 @@ class UserService(
                         data = base64SessionToken.toByteArray()
                     )
                 ),
-                tokenCreatedAt = createdAt,
-                tokenExpiresAt = dateUtils.addHourToTime(
-                    time = createdAt,
-                    hour = 24
-                )
+                expiresDurationInHours = AuthConstants.TOKEN_EXPIRE_IN_HOUR
             )
             val passwordHash = hashGenerator.generateHash(
                 data = password.toByteArray()

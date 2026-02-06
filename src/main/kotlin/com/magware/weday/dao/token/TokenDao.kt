@@ -7,8 +7,7 @@ interface TokenDao {
     fun insert(
         userId: String,
         tokenHash: String,
-        createdAt: String,
-        expiresAt: String
+        expiresDurationInHours: Long
     ): TokenEntity
 
     fun getTokenByHash(
